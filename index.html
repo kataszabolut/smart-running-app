@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Run Planner</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/frappe-charts@1.6.2/dist/frappe-charts.min.umd.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Smart Run Planner</h1>
+        <p class="tagline">Finds the best time for your run and learns what weather you like.</p>
+
+        <div class="search">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search city..."
+            >
+
+            <button id="searchBtn">
+                Search
+            </button>
+        </div>
+
+        <button id="locationBtn">
+            Use my location
+        </button>
+    </header>
+
+    <section class="run-planner">
+
+        <h2>Best Time to Run</h2>
+        <h3 id="plannerCity" class="subheading">No city selected</h3>
+
+        <div id="runRecommendation" class="run-recommendation">
+            <p>Search for a city to get your running plan.</p>
+        </div>
+
+        <h3 class="subheading">Run score: next 24 hours</h3>
+        <div id="scoreStrip" class="score-strip"></div>
+        <div class="score-legend">
+            <span><i style="background:hsl(0,70%,45%)"></i>Poor</span>
+            <span><i style="background:hsl(60,70%,45%)"></i>OK</span>
+            <span><i style="background:hsl(120,70%,45%)"></i>Great</span>
+            <span><i class="unavailable"></i>Not available</span>
+            <span><i class="best"></i>Recommended</span>
+        </div>
+
+    </section>
+
+    <section class="run-settings">
+
+        <h2>My Running Preferences</h2>
+
+        <div class="settings-grid">
+            <label>
+                Run length
+                <select id="durationSelect">
+                    <option value="1">Up to 1 hour</option>
+                    <option value="2">1–2 hours</option>
+                </select>
+            </label>
+
+            <label>
+                Available from
+                <select id="fromHour"></select>
+            </label>
+
+            <label>
+                Must finish by
+                <select id="toHour"></select>
+            </label>
+
+            <label class="checkbox">
+                <input type="checkbox" id="darkOk">
+                I'm fine running in the dark
+            </label>
+        </div>
+
+        <button id="notifyBtn">Notify me about good running times</button>
+
+    </section>
+
+    <section class="feedback">
+
+        <h2>How did your last run feel?</h2>
+        <p class="hint">Your answers train a regression model that learns what weather is comfortable for you.</p>
+
+        <label class="run-hour">
+            When did you run?
+            <select id="runHourSelect"></select>
+        </label>
+
+        <div class="feedback-buttons">
+            <button data-feel="cold">Too cold</button>
+            <button data-feel="ok">Just right</button>
+            <button data-feel="hot">Too hot</button>
+        </div>
+
+        <div id="learningStatus" class="learning-status"></div>
+        <div id="modelChart"></div>
+
+        <div class="learning-actions">
+            <button id="demoDataBtn" class="link-btn">Load demo data</button>
+            <button id="resetLearningBtn" class="link-btn">Reset learning</button>
+        </div>
+
+    </section>
+
+    <section class="favorites">
+
+        <h2>Favorites</h2>
+
+        <div id="favoritesList">
+            <p>No favorite cities yet.</p>
+        </div>
+
+    </section>
+
+    <section class="current-weather">
+
+        <h2>Current Weather</h2>
+        <h3 id="cityName">No city selected</h3>
+
+        <div class="weather-card">
+
+            <div class="weather-icon" id="weatherIcon"></div>
+
+            <div class="temperature" id="temperature">--</div>
+
+            <div class="details">
+                <p id="feelsLike">Feels like: --</p>
+                <p id="humidity">Humidity: --</p>
+                <p id="wind">Wind: --</p>
+            </div>
+
+        </div>
+
+        <button id="favoriteBtn">
+            Add to Favorites
+        </button>
+
+    </section>
+
+    <!-- Hourly -->
+    <section class="hourly">
+
+        <h2>24 Hour Forecast</h2>
+
+        <div id="chart"></div>
+
+    </section>
+
+    <section class="weekly">
+
+        <h2>7 Day Forecast</h2>
+        <p class="hint">The colored label shows the best running time of each day.</p>
+
+        <div class="week-container"></div>
+
+    </section>
+
+    <section class="units">
+
+        <button id="celsiusBtn" data-unit="C">°C</button>
+        <button id="fahrenheitBtn" data-unit="F">°F</button>
+        <button id="kelvinBtn" data-unit="K">K</button>
+
+    </section>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
